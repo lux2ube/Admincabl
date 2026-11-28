@@ -5,11 +5,17 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 60,
-      "includeFiles": "artifacts/api-server/dist/**"
+      "includeFiles": [
+        "api/handler.mjs",
+        "artifacts/api-server/dist/**"
+      ]
     },
     "api/[...path].js": {
       "maxDuration": 60,
-      "includeFiles": "artifacts/api-server/dist/**"
+      "includeFiles": [
+        "api/handler.mjs",
+        "artifacts/api-server/dist/**"
+      ]
     }
   },
   "routes": [
