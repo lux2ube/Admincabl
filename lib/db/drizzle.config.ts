@@ -1,11 +1,8 @@
 import { defineConfig } from "drizzle-kit";
 import path from "path";
+import { getSupabaseDatabaseUrl } from "./src/database-url";
 
-const databaseUrl = process.env.SUPABASE_DATABASE_URL;
-
-if (!databaseUrl) {
-  throw new Error("SUPABASE_DATABASE_URL must be set; Drizzle Kit does not use DATABASE_URL.");
-}
+const databaseUrl = getSupabaseDatabaseUrl();
 
 export default defineConfig({
   schema: path.join(__dirname, "./src/schema/index.ts"),
