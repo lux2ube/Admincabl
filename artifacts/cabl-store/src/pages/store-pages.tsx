@@ -1967,6 +1967,7 @@ export function CheckoutPage() {
           `العنوان: ${form.addressLine1.trim()}`,
           `الشحن: ${selectedShipping?.name || 'غير محدد'}`,
           `طريقة الدفع: ${order.paymentMethodName}`,
+          ...(form.paymentReference.trim() ? [`رقم العملية: ${form.paymentReference.trim()}`] : []),
           'المنتجات:',
           ...order.items.map((item) => `- ${item.productName} × ${item.quantity} — ${formatPrice(item.price * item.quantity)}`),
           `المجموع: ${formatPrice(order.subtotal)}`,
@@ -2009,21 +2010,20 @@ export function CheckoutPage() {
           <div className="checkout-panel">
             <section className="checkout-section">
               <div className="checkout-section-heading"><span className="step-dot">01</span><div><h2>بياناتك</h2><p>نستخدمها لتأكيد الطلب والتواصل معك.</p></div></div>
-              <div className="form-grid"><Field label="الاسم الكامل" value={form.fullName} onChange={update('fullName')} required full /><Field label="رقم الهاتف" type="tel" value={form.phoneNumber} onChange={update('phoneNumber')} required full /></div>
+              <div className="form-grid checkout-contact-grid"><Field label="الاسم الكامل" value={form.fullName} onChange={update('fullName')} required /><Field label="رقم الهاتف" type="tel" value={form.phoneNumber} onChange={update('phoneNumber')} required /></div>
             </section>
             <section className="checkout-section">
               <div className="checkout-section-heading"><span className="step-dot">02</span><div><h2>عنوان التوصيل</h2><p>أدخل العنوان الذي سيصل إليه الطلب.</p></div></div>
-              <div className="form-grid"><Field label="العنوان بالتفصيل" value={form.addressLine1} onChange={update('addressLine1')} required full /><label className="form-field full"><span>المدينة</span><select value={form.city} onChange={(event) => setForm((current) => ({ ...current, city: event.target.value }))} required data-testid="select-city">{YEMEN_CITIES.map((city) => <option value={city} key={city}>{city}</option>)}</select></label></div>
+              <div className="form-grid checkout-address-grid"><label className="form-field"><span>المدينة</span><select value={form.city} onChange={(event) => setForm((current) => ({ ...current, city: event.target.value }))} required data-testid="select-city">{YEMEN_CITIES.map((city) => <option value={city} key={city}>{city}</option>)}</select></label><Field label="العنوان بالتفصيل" value={form.addressLine1} onChange={update('addressLine1')} required /></div>
             </section>
             <section className="checkout-section">
               <div className="checkout-section-heading"><span className="step-dot">03</span><div><h2>الشحن والدفع</h2><p>خيارات مختصرة، اختر الأنسب لك.</p></div></div>
-              <h3 className="choice-label">طريقة الشحن</h3>
-              <div className="method-choice-grid">{availableShippingOptions.map((option) => <label className={`method-choice ${shippingId === option.id ? 'selected' : ''}`} key={option.id}><input type="radio" name="shipping" checked={shippingId === option.id} onChange={() => setShippingId(option.id)} data-testid={`input-shipping-${option.id}`} /><span className="method-choice-mark">{shippingId === option.id && <Check size={13} />}</span><span className="method-choice-copy"><strong>{option.name}</strong><small>{option.estimatedDays ? `${option.estimatedDays} أيام تقريباً` : 'تأكيد المدة مع الطلب'}{option.coverageCities.length ? ` · تغطية ${option.coverageCities.length} مدن` : ''}</small></span><b>{option.free ? 'مجاني' : formatPrice(option.charge)}</b></label>)}</div>
+              <label className="checkout-select-field"><span>طريقة الشحن</span><select value={shippingId ?? ''} onChange={(event) => setShippingId(Number(event.target.value))} required data-testid="select-shipping-method"><option value="" disabled>اختر طريقة الشحن</option>{availableShippingOptions.map((option) => <option value={option.id} key={option.id}>{option.name} — {option.free ? 'مجاني' : formatPrice(option.charge)}{option.estimatedDays ? ` · ${option.estimatedDays} أيام تقريباً` : ''}</option>)}</select></label>
               {!availableShippingOptions.length && <p className="notice" role="status">لا توجد طريقة شحن متاحة لهذه المدينة حالياً.</p>}
               <h3 className="choice-label">طريقة الدفع</h3>
-              <div className="payment-select-wrap"><CreditCard size={17} /><select value={paymentId ?? ''} onChange={(event) => setPaymentId(Number(event.target.value))} required data-testid="select-payment-method"><option value="" disabled>اختر طريقة الدفع</option>{catalog?.paymentMethods.map((method) => <option value={method.id} key={method.id}>{method.name}</option>)}</select></div>
+              <div className="payment-select-wrap"><CreditCard size={17} /><select value={paymentId ?? ''} onChange={(event) => { const nextPaymentId = Number(event.target.value); setPaymentId(nextPaymentId); setForm((current) => ({ ...current, paymentReference: '' })); }} required data-testid="select-payment-method"><option value="" disabled>اختر طريقة الدفع</option>{catalog?.paymentMethods.map((method) => <option value={method.id} key={method.id}>{method.name}</option>)}</select></div>
               {selectedPayment && <p className="selected-payment-note">{selectedPayment.description || selectedPayment.instructions || 'تفاصيل الدفع تظهر عند تأكيد الطلب.'}</p>}
-               {selectedPayment?.requiresTransactionReference && <div className="method-extra"><Field label="مرجع التحويل" value={form.paymentReference} onChange={update('paymentReference')} required full /></div>}
+              {selectedPayment?.requiresTransactionReference && <div className="method-extra transaction-reference-required"><strong>رقم العملية مطلوب لإرسال الطلب</strong><p>بعد التحويل، انسخ رقم العملية من إيصال الدفع وأدخله هنا.</p><Field label="رقم العملية / مرجع التحويل" value={form.paymentReference} onChange={update('paymentReference')} required full /></div>}
             </section>
             <details className="checkout-optional-email">
               <summary>إضافة بريد إلكتروني اختياري</summary>

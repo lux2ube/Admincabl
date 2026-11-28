@@ -12,3 +12,9 @@ For the checkout sequence, request name and phone first, then delivery address a
 **Why:** The user explicitly prioritizes phone-based ordering, cash on delivery, and a final confirmation action over email collection.
 
 **How to apply:** Preserve this sequence whenever modifying the CABL checkout UI, alongside the saved-order-first WhatsApp handoff above.
+
+In the delivery step, ask for city before the detailed address. Keep the mobile checkout compact; prefer concise selectors over tall repeated option cards. When a selected payment method requires a transaction reference, explain that the customer must copy the transaction ID from the payment receipt and require it before submission. Include the entered reference in the WhatsApp order details.
+
+**Why:** The user reported that the city/address order was confusing, checkout required too much scrolling, and customers did not know a transaction ID was mandatory.
+
+**How to apply:** Follow these checkout usability rules on mobile and desktop; preserve server validation for required payment references.
