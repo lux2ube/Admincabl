@@ -13,6 +13,19 @@ import { EditorialSection, FAQList, InfoCards, ProductEditorial, mergeFaqItems }
 
 const STORE_WHATSAPP_NUMBER = '967771106977';
 
+function checkoutApiErrorMessage(error: unknown): string | null {
+  if (!error || typeof error !== 'object') return null;
+  const apiError = error as { data?: unknown; status?: unknown };
+  if (apiError.data && typeof apiError.data === 'object' && 'error' in apiError.data) {
+    const message = (apiError.data as { error?: unknown }).error;
+    if (typeof message === 'string' && message.trim()) return message;
+  }
+  if (typeof apiError.status === 'number' && apiError.status >= 500) {
+    return 'خدمة الطلبات غير متاحة مؤقتًا. لم نتمكن من تأكيد حفظ الطلب.';
+  }
+  return null;
+}
+
 const seoCategoryNames: Record<string, string> = {
   chargers: 'شواحن',
   'charging-cables': 'كابلات الشحن',
@@ -1957,7 +1970,7 @@ export function CheckoutPage() {
         clearCart();
         window.location.assign(whatsappUrl(message));
       },
-      onError: () => {
+      onError: (mutationError) => {
         const message = [
           'طلب جديد من كابل ستور — لم يتأكد الحفظ الإلكتروني',
           `الاسم: ${form.fullName.trim()}`,
@@ -1973,7 +1986,7 @@ export function CheckoutPage() {
           ...(form.paymentReference.trim() ? [`مرجع التحويل: ${form.paymentReference.trim()}`] : []),
         ].join('\n');
         setWhatsappFallbackUrl(whatsappUrl(message));
-        setError('تعذر تأكيد حفظ الطلب إلكترونيًا. يمكنك إرسال التفاصيل عبر واتساب كبديل، وتأكد من استلام الرسالة قبل إعادة المحاولة.');
+        setError(`${checkoutApiErrorMessage(mutationError) || 'تعذر تأكيد حفظ الطلب إلكترونيًا.'} يمكنك إرسال التفاصيل عبر واتساب كبديل، وتأكد من استلام الرسالة قبل إعادة المحاولة.`);
       },
     });
   };
@@ -2003,7 +2016,7 @@ export function CheckoutPage() {
               <h3 className="choice-label">طريقة الدفع</h3>
               <div className="payment-select-wrap"><CreditCard size={17} /><select value={paymentId ?? ''} onChange={(event) => setPaymentId(Number(event.target.value))} required data-testid="select-payment-method"><option value="" disabled>اختر طريقة الدفع</option>{catalog?.paymentMethods.map((method) => <option value={method.id} key={method.id}>{method.name}</option>)}</select></div>
               {selectedPayment && <p className="selected-payment-note">{selectedPayment.description || selectedPayment.instructions || 'تفاصيل الدفع تظهر عند تأكيد الطلب.'}</p>}
-              {selectedPayment?.requiresTransactionReference && <div className="method-extra"><Field label="مرجع التحويل" value={form.paymentReference} onChange={update('paymentReference')} full /></div>}
+               {selectedPayment?.requiresTransactionReference && <div className="method-extra"><Field label="مرجع التحويل" value={form.paymentReference} onChange={update('paymentReference')} required full /></div>}
             </section>
             {error && <div className="notice" role="alert" data-testid="status-checkout-error">
               <p>{error}</p>
