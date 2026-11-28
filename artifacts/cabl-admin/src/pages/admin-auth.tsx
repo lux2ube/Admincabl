@@ -29,7 +29,14 @@ type ApiErrorBody = { error?: unknown };
 
 async function responseError(response: Response, fallback: string): Promise<string> {
   const body = await response.json().catch(() => null) as ApiErrorBody | null;
-  return typeof body?.error === "string" ? body.error : fallback;
+  if (typeof body?.error === "string") return body.error;
+  if (
+    body?.error
+    && typeof body.error === "object"
+    && "message" in body.error
+    && typeof body.error.message === "string"
+  ) return body.error.message;
+  return fallback;
 }
 
 function FullPageMessage({
@@ -135,20 +142,13 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
   }
   if (phase === "unavailable") {
     return (
-      <FullPageMessage
-        title="Admin sign-in is unavailable"
-        message={sessionError || "The authentication service could not be reached."}
-        action={
-          <button
-            className="focus-ring inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground"
-            onClick={() => {
-              setPhase("checking");
-              void refreshSession();
-            }}
-          >
-            Try again
-          </button>
-        }
+      <AdminLoginPage
+        onAuthenticated={signIn}
+        initialError={sessionError || "The authentication service could not be reached."}
+        onRetrySession={() => {
+          setPhase("checking");
+          void refreshSession();
+        }}
       />
     );
   }
@@ -165,12 +165,16 @@ export function AdminAuthGate({ children }: AdminAuthGateProps) {
 
 export function AdminLoginPage({
   onAuthenticated,
+  initialError = "",
+  onRetrySession,
 }: {
   onAuthenticated: (username: string) => void;
+  initialError?: string;
+  onRetrySession?: () => void;
 }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
   const [busy, setBusy] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -250,9 +254,20 @@ export function AdminLoginPage({
             </label>
 
             {error && (
-              <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2.5 text-xs leading-5 text-destructive" data-testid="status-admin-login-error">
-                {error}
-              </p>
+              <div className="space-y-2" data-testid="status-admin-login-error">
+                <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2.5 text-xs leading-5 text-destructive">
+                  {error}
+                </p>
+                {onRetrySession && (
+                  <button
+                    type="button"
+                    className="focus-ring rounded-lg px-2 py-1 text-xs font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                    onClick={onRetrySession}
+                  >
+                    Retry connection
+                  </button>
+                )}
+              </div>
             )}
 
             <button
