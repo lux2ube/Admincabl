@@ -2006,7 +2006,7 @@ export function CheckoutPage() {
           <div className="checkout-panel">
             <section className="checkout-section">
               <div className="checkout-section-heading"><span className="step-dot">01</span><div><h2>بياناتك</h2><p>نستخدمها لتأكيد الطلب والتواصل معك.</p></div></div>
-              <div className="form-grid"><Field label="الاسم الكامل" value={form.fullName} onChange={update('fullName')} required full /><Field label="رقم الهاتف" type="tel" value={form.phoneNumber} onChange={update('phoneNumber')} required /><Field label="البريد الإلكتروني" type="email" value={form.email} onChange={update('email')} optional /></div>
+              <div className="form-grid"><Field label="الاسم الكامل" value={form.fullName} onChange={update('fullName')} required full /><Field label="رقم الهاتف" type="tel" value={form.phoneNumber} onChange={update('phoneNumber')} required full /></div>
             </section>
             <section className="checkout-section">
               <div className="checkout-section-heading"><span className="step-dot">02</span><div><h2>عنوان التوصيل</h2><p>أدخل العنوان الذي سيصل إليه الطلب.</p></div></div>
@@ -2022,6 +2022,11 @@ export function CheckoutPage() {
               {selectedPayment && <p className="selected-payment-note">{selectedPayment.description || selectedPayment.instructions || 'تفاصيل الدفع تظهر عند تأكيد الطلب.'}</p>}
                {selectedPayment?.requiresTransactionReference && <div className="method-extra"><Field label="مرجع التحويل" value={form.paymentReference} onChange={update('paymentReference')} required full /></div>}
             </section>
+            <details className="checkout-optional-email">
+              <summary>إضافة بريد إلكتروني اختياري</summary>
+              <p>رقم الهاتف يكفي لمتابعة الطلب. أضف البريد فقط إذا رغبت.</p>
+              <Field label="البريد الإلكتروني" type="email" value={form.email} onChange={update('email')} optional full />
+            </details>
             {error && <div className="notice" role="alert" data-testid="status-checkout-error">
               <p>{error}</p>
               {whatsappFallbackUrl && <a className="button button-primary" href={whatsappFallbackUrl} target="_blank" rel="noreferrer" data-testid="link-checkout-whatsapp-fallback"><MessageCircleIcon size={16}/> إرسال التفاصيل عبر واتساب</a>}
@@ -2035,9 +2040,11 @@ export function CheckoutPage() {
             <div className="summary-row"><span>المجموع الفرعي</span><b>{formatPrice(subtotal)}</b></div>
             <div className="summary-row"><span>الشحن</span><b>{formatPrice(shippingCost)}</b></div>
             <div className="summary-row total"><span>الإجمالي</span><b>{formatPrice(subtotal + shippingCost)}</b></div>
-            <button className="button button-primary checkout-submit" type="submit" disabled={orderMutation.isPending} data-testid="button-submit-order">{orderMutation.isPending ? 'جارٍ إرسال الطلب...' : 'تأكيد وإرسال الطلب'} <ArrowLeft size={16} /></button>
-            <p className="summary-note">لن يتم خصم أي مبلغ قبل مراجعة تفاصيل الطلب معك.</p>
           </aside>
+          <div className="checkout-final-action">
+            <button className="button button-primary checkout-submit" type="submit" disabled={orderMutation.isPending} data-testid="button-submit-order">{orderMutation.isPending ? 'جارٍ إرسال الطلب...' : 'تأكيد وإرسال الطلب'} <ArrowLeft size={16} /></button>
+            <p className="summary-note">بعد حفظ الطلب نفتح واتساب لإرسال تفاصيله، ولا يتم خصم أي مبلغ الآن.</p>
+          </div>
         </form>
       </div>
     </>
