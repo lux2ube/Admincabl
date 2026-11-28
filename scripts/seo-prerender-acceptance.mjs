@@ -22,6 +22,9 @@ for (const route of routes) {
     assert.equal(title, "وكيل بيسوس المعتمد في اليمن | كابل ستور", "the Baseus brand page should target its verified Yemen agent query");
     assert.match(html, /content="index, follow"/, "the Baseus brand page should be indexable");
     assert.ok(html.includes("كابل ستور هو الوكيل المعتمد لبيسوس في اليمن"), "the Baseus page should state the verified agent relationship");
+    assert.ok(html.includes("BS-CABL-YE-2025-0148"), "the Baseus page should include the supplied agency reference");
+    assert.ok(html.includes("شارع حدة، منطقة حدة التجارية، صنعاء"), "the Baseus page should include the supplied CABL address");
+    assert.ok(html.includes("Baseus GaN5 Pro Fast Charger"), "the Baseus page should include the supplied product record");
     assert.doesNotMatch(html, /\bdemo\b|ديمو|تجريبي/iu, "the Baseus page must not expose demo data labels");
   }
   if (route === "/brand/ugreen") {

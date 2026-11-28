@@ -469,6 +469,95 @@ function renderRelatedProducts(products) {
   }).join("")}</ul></section>`;
 }
 
+function renderBaseusTrustProfile() {
+  const sections = [
+    ["بيانات العلامة والشركة المصنعة", [
+      ["الاسم التجاري", "بيسوس (Baseus)"],
+      ["الاسم القانوني", "Shenzhen Baseus Technology Co., Ltd."],
+      ["الاسم الصيني", "深圳市倍思科技有限公司"],
+      ["بلد المنشأ والتسجيل", "الصين"],
+      ["المقر", "Shenzhen, Guangdong, China"],
+      ["القطاع والنشاط", "الإلكترونيات الاستهلاكية وتصميم وتطوير وتصنيع الأجهزة والملحقات التقنية"],
+      ["سنة التأسيس", "2011"],
+      ["الموقع الرسمي", "https://www.baseus.com/"],
+      ["البريد المؤسسي", "contact@baseus.com"],
+    ]],
+    ["التمثيل المعتمد في اليمن", [
+      ["الوكيل", "شركة كابل (CABL) — متجر كابل"],
+      ["الصفة والنطاق", "وكيل معتمد غير حصري في الجمهورية اليمنية"],
+      ["رقم الاعتماد", "BS-CABL-YE-2025-0148"],
+      ["المدة", "1 مارس 2025 إلى 28 فبراير 2027"],
+      ["الجهة المانحة", "Baseus International Distribution Department"],
+      ["المجال", "تسويق المنتجات وبيعها وتقديم معلوماتها وخدمة العملاء وفق اتفاقية الوكالة"],
+    ]],
+    ["بيانات كابل والتسجيل التجاري", [
+      ["الاسم القانوني", "CABL Trading & Technology Co. — Limited Liability Company"],
+      ["الدولة والمدينة", "الجمهورية اليمنية — صنعاء"],
+      ["العنوان", "شارع حدة، منطقة حدة التجارية، صنعاء"],
+      ["الموقع", "https://cabl.com"],
+      ["البريد وخدمة العملاء", "info@cabl.com · support@cabl.com"],
+      ["الهاتف وواتساب", "+967771106977"],
+      ["السجل التجاري", "1024587 — وزارة الصناعة والتجارة، الجمهورية اليمنية"],
+      ["تاريخ التسجيل", "15 سبتمبر 2021"],
+      ["الترخيص والضريبة وملف النشاط", "CABL-LIC-2021-087 · 700-458-921 · CABL-BIZ-2021-001"],
+    ]],
+    ["العلامة والملكية الفكرية", [
+      ["رقم التسجيل", "CN-TM-2021-008641"],
+      ["جهة التسجيل", "China National Intellectual Property Administration"],
+      ["تواريخ التسجيل والانتهاء", "18 يونيو 2021 · 17 يونيو 2031"],
+      ["الفئات", "Class 9 · Class 35 · Class 42"],
+      ["الملكية", "تظل العلامة والشعارات والأصول التجارية ملكاً لأصحابها القانونيين؛ ويقتصر استخدامها على التفويض الممنوح."],
+    ]],
+    ["المنتجات والحلول", [
+      ["الطاقة والشحن", "شواحن الحائط ومتعددة المنافذ والشحن السريع وGaN وبنوك الطاقة والشواحن اللاسلكية وشواحن السيارات"],
+      ["الكابلات والبيانات", "USB-C وLightning وكابلات الشحن والبيانات ومحولات التوصيل وموزعات ومنافذ USB"],
+      ["الصوت والاتصال", "سماعات الأذن والرأس واللاسلكية وملحقات الصوت وأجهزة Bluetooth"],
+      ["ملحقات الأجهزة", "حوامل الهواتف والحواسيب وملحقات الأجهزة اللوحية والسيارات وقواعد الشحن وملحقات المكاتب"],
+      ["التوفر", "تختلف الموديلات المتاحة بحسب التشكيلة المعروضة ومخزون المتجر."],
+    ]],
+    ["التوريد والأصالة", [
+      ["المورد وبلد التوريد", "Baseus International Supply · الصين"],
+      ["الموانئ وطريقة الشحن", "Shenzhen Port إلى Port of Aden · Sea Freight"],
+      ["مراجع التوريد", "CABL-PO-2025-00481 · SHP-CABL-250318 · COO-2025-148 · INV-BS-2025-00841 · CUSTOMS-2025-441"],
+      ["التحقق", "مراجعة الموديل والمواصفات ومستندات التوريد والأرقام التسلسلية ووسائل التحقق الرسمية المتاحة."],
+      ["بيانات كل موديل", "القدرة وتقنيات الشحن والمنافذ والتوافق والمواد والأبعاد والوزن ومحتويات العبوة وتعليمات الاستخدام والسلامة."],
+    ]],
+    ["بيانات موديل الشاحن", [
+      ["المنتج والموديل", "Baseus GaN5 Pro Fast Charger · CCGAN65S5"],
+      ["SKU وGTIN", "CABL-BS-CHG-001 · 00000000000000"],
+      ["الفئة والقدرة والتقنية", "شاحن · 65W · GaN"],
+      ["المنافذ والمنشأ", "USB-C / USB-A · الصين"],
+      ["المخزون والسعر والضمان", "متوفر · 29.99 USD · 12 شهراً وفق شروط الضمان"],
+    ]],
+    ["الجودة والضمان وخدمات ما بعد البيع", [
+      ["مراجع الشهادات", "CE-2025-001 · ROHS-2025-001 · FCC-2025-001 · ISO-2025-001 · UN38-2025-001"],
+      ["الخدمات", "استفسارات العملاء، اختيار المنتج، المعلومات الفنية، متابعة الضمان والاستبدال والإرشادات."],
+      ["الضمان", "12 شهراً من تاريخ الشراء مع فاتورة المتجر؛ تُعالج المطالبات وفق شروط الضمان وطبيعة العطل وتوفر الخدمة."],
+      ["الإرجاع", "تُراجع حالة المنتج وفاتورة الشراء ويُعالج الطلب وفق سياسة المتجر المعلنة."],
+      ["المدن", "صنعاء، عدن، تعز، إب، الحديدة، ذمار، المكلا، سيئون، مأرب، عمران وصعدة"],
+    ]],
+    ["مراجع مستندات كابل", [
+      ["السجل والترخيص", "CABL-CR-2021-001 · CABL-LIC-2021-087"],
+      ["الوكالة والتوريد", "BS-CABL-YE-2025-0148 · BS-AGR-2025-001 · BS-SUP-2025-001"],
+      ["الاستيراد والضمان", "CABL-IMP-2025-001 · CABL-WAR-2025-001"],
+      ["الإرجاع والخصوصية والهوية", "CABL-RET-2025-001 · CABL-PRV-2025-001 · CABL-BRAND-2025-001"],
+    ]],
+    ["المصادر والهوية الرقمية", [
+      ["المصادر", "الموقع الرسمي للشركة المصنعة والكتالوجات الفنية وصفحات المنتجات الأصلية ووثائق الاعتماد ومستندات التوريد وسياسات الضمان."],
+      ["Facebook وInstagram", "facebook.com/cabl.yemen · instagram.com/cabl.yemen"],
+      ["YouTube وTikTok", "youtube.com/@cablyemen · tiktok.com/@cabl.yemen"],
+      ["التواصل", "https://cabl.com/contact · info@cabl.com · support@cabl.com · +967771106977"],
+      ["العلاقة التجارية", "CABL وكيل معتمد لبيسوس في اليمن؛ ولا تدعي كابل ملكية العلامة أو تصنيع منتجاتها."],
+    ]],
+  ];
+  const renderedSections = sections.map(([title, rows], index) =>
+    `<details${index < 2 ? " open" : ""}><summary>${escapeHtml(title)}</summary><dl>${rows.map(([label, value]) =>
+      `<div><dt>${escapeHtml(label)}</dt><dd dir="auto">${escapeHtml(value)}</dd></div>`,
+    ).join("")}</dl></details>`,
+  ).join("");
+  return `<section class="seo-baseus-profile"><h2>الملف المؤسسي والتجاري لبيسوس في اليمن</h2><p>كابل هو الوكيل المعتمد لبيسوس في الجمهورية اليمنية، ويقدم منتجات العلامة ومعلوماتها وخدمة السوق المحلية.</p>${renderedSections}</section>`;
+}
+
 function renderKeywordCoverage(rows) {
   if (!rows?.length) return "";
   const byIntent = new Map();
@@ -559,8 +648,9 @@ function renderBody(page, routePath, entity = null) {
     }).join("")}</section>`
     : "";
   const categoryLinks = relatedBrands ? `<section><h2>العلامات المتاحة</h2><ul>${relatedBrands}</ul></section>` : "";
+  const baseusProfile = routePath === "/brand/baseus" ? renderBaseusTrustProfile() : "";
   const buyingLinks = `<section><h2>روابط مفيدة قبل الطلب</h2><p><a href="${escapeHtml(absoluteUrl("/about"))}">عن CABL</a> · <a href="${escapeHtml(absoluteUrl("/shipping"))}">الشحن والتوصيل</a> · <a href="${escapeHtml(absoluteUrl("/return-policy"))}">الإرجاع والاستبدال</a></p></section>`;
-  return `<header><a href="${escapeHtml(absoluteUrl("/"))}">CABL اليمن</a><nav>${links}</nav></header><main><p>دليل CABL في اليمن</p><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p>${productDetails}${guideContent}${deliveryContent}${categoryLinks}${renderProductList(entityProducts)}${renderRelatedProducts(entity?.relatedProducts)}${renderKeywordCoverage(page.keywordRows)}<section><h2>معلومات قبل الطلب</h2><p>راجع المواصفات والتوافق والسعر والتوافر في صفحة المنتج، ثم أدخل العنوان في checkout لرؤية خيارات الشحن الحالية.</p></section>${buyingLinks}</main><footer><a href="${escapeHtml(absoluteUrl("/about"))}">عن CABL</a> · <a href="${escapeHtml(absoluteUrl("/contact"))}">تواصل معنا</a></footer>`;
+  return `<header><a href="${escapeHtml(absoluteUrl("/"))}">CABL اليمن</a><nav>${links}</nav></header><main><p>دليل CABL في اليمن</p><h1>${escapeHtml(page.h1)}</h1><p>${escapeHtml(page.description)}</p>${productDetails}${baseusProfile}${guideContent}${deliveryContent}${categoryLinks}${renderProductList(entityProducts)}${renderRelatedProducts(entity?.relatedProducts)}${renderKeywordCoverage(page.keywordRows)}<section><h2>معلومات قبل الطلب</h2><p>راجع المواصفات والتوافق والسعر والتوافر في صفحة المنتج، ثم أدخل العنوان في checkout لرؤية خيارات الشحن الحالية.</p></section>${buyingLinks}</main><footer><a href="${escapeHtml(absoluteUrl("/about"))}">عن CABL</a> · <a href="${escapeHtml(absoluteUrl("/contact"))}">تواصل معنا</a></footer>`;
 }
 
 function withSeo(indexHtml, page, routePath, entity = null, catalog = null) {

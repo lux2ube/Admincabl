@@ -8,6 +8,7 @@ import { brandCategoryPath, brandPath, catalogImageSrcSet, catalogImageUrl, prod
 import { getSeoKeywordCluster, seoKeywordClusters } from '@/lib/seo-keywords';
 import { absoluteJsonLd, arabicBrandDisplayName, setSeoHead } from '@/lib/seo-head';
 import { Breadcrumbs, CTASection, CatalogError, CatalogToolbar, LoadingCatalog, PageHeading } from '@/components/page-parts';
+import { BaseusTrustProfile } from '@/components/baseus-trust-profile';
 import { CartLine, ProductGrid, QuantityControl } from '@/components/catalog-ui';
 import { EditorialSection, FAQList, InfoCards, ProductEditorial, mergeFaqItems } from '@/pages/content-pages';
 
@@ -736,6 +737,8 @@ function BrandStorefrontPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      {slug === 'baseus' && <BaseusTrustProfile />}
 
       <section className="brand-storefront-section">
         <div className="container">
