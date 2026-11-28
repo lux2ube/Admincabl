@@ -677,6 +677,7 @@ async function main() {
         type: "guide",
         content: seo?.jsonLd?.articleBody || "",
         products: guideProducts,
+        productPath,
       },
     }];
   });

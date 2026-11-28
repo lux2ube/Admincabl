@@ -8,7 +8,7 @@ const expectedBasePath = (process.env.BASE_PATH || "/cabl-store/").replace(/\/+$
 const expectedOrigin = new URL(process.env.PUBLIC_SITE_ORIGIN || "https://cabl.vercel.app").origin;
 const expectedRoutePath = (route) => route === "/" ? (expectedBasePath || "/") : `${expectedBasePath}${route}`;
 const expectedAbsoluteUrl = (route) => new URL(expectedRoutePath(route), `${expectedOrigin}/`).href;
-const routes = ["/", "/category/chargers", "/category/charging-cables", "/category/wireless-microphones", "/brand/anker", "/brand/ugreen", "/brand/baseus", "/anker/chargers", "/ugreen/cables", "/baseus/chargers", "/soundcore/wireless-earbuds/soundcore-r50i-cabl-sco-r50i", "/guides/chargers-yemen", "/shipping", "/locations/yemen"];
+const routes = ["/", "/category/chargers", "/category/charging-cables", "/category/wireless-microphones", "/brand/anker", "/brand/ugreen", "/brand/baseus", "/anker/chargers", "/ugreen/cables", "/baseus/chargers", "/soundcore/wireless-earbuds/soundcore-r50i-cabl-sco-r50i", "/guides/chargers-yemen", "/shipping"];
 
 for (const route of routes) {
   const file = route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route.slice(1), "index.html");
@@ -61,7 +61,7 @@ for (const route of routes) {
   assert.ok(Array.isArray(catalog.products), `${route} catalog payload should contain products`);
   assert.ok(Array.isArray(catalog.currencies), `${route} catalog payload should contain currencies`);
   assert.doesNotMatch(html, /جارٍ تجهيز المتجر/, `${route} should not expose a loading-only SEO shell`);
-  if (route === "/shipping" || route === "/locations/yemen") {
+  if (route === "/shipping") {
     const tawseel = catalog.shippingOptions?.find((method) => method.slug === "tawseel-yemen");
     assert.ok(tawseel, `${route} catalog should include the Tawseel method`);
     assert.equal(tawseel.coverageCities.length, 7, `${route} should include all seven configured coverage cities`);
@@ -75,6 +75,11 @@ for (const route of routes) {
     for (const category of tawseel.serviceCategories) {
       assert.ok(crawlableBody.includes(category), `${route} crawlable body should include service category ${category}`);
     }
+  }
+  if (route === "/guides/chargers-yemen") {
+    assert.match(html, /class="seo-product-list"/, "the charger guide should link to real catalog products");
+    const linkedProducts = [...html.matchAll(/<li><a href="https:\/\/cabl\.vercel\.app\/[^"]+"><strong>/g)];
+    assert.ok(linkedProducts.length >= 3, "the charger guide should provide contextual internal links to products");
   }
 }
 
@@ -107,8 +112,11 @@ assert.ok(sitemapLocations.includes(expectedAbsoluteUrl("/")), "sitemap.xml shou
 assert.ok(sitemapLocations.includes(expectedAbsoluteUrl("/brand/baseus")), "sitemap.xml should include the Baseus brand page");
 assert.ok(sitemapLocations.includes(expectedAbsoluteUrl("/ugreen/cables")), "sitemap.xml should include the UGREEN cable-category page");
 assert.ok(sitemapLocations.includes(expectedAbsoluteUrl("/shipping")), "sitemap.xml should include the shipping landing page");
-assert.ok(sitemapLocations.includes(expectedAbsoluteUrl("/locations/yemen")), "sitemap.xml should include the Yemen delivery coverage page");
+assert.ok(!sitemapLocations.includes(expectedAbsoluteUrl("/locations/yemen")), "sitemap.xml should omit the redirecting duplicate delivery route");
 assert.doesNotMatch(sitemap, /\/api\/store\//, "sitemap.xml must not point crawlers at backend routes");
+const notFoundPage = fs.readFileSync(path.join(distDir, "404.html"), "utf8");
+assert.match(notFoundPage, /<meta name="robots" content="noindex, follow"/, "the explicit not-found page should not be indexed");
+assert.match(notFoundPage, /الصفحة غير موجودة/, "the explicit not-found page should not mimic the homepage");
 
 const productCandidates = [];
 function collectHtml(directory) {

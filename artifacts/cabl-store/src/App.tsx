@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Route, Router as WouterRouter, Switch, useLocation, useParams } from 'wouter';
+import { Redirect, Route, Router as WouterRouter, Switch, useLocation, useParams } from 'wouter';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { StoreShell } from '@/components/store-shell';
 import { WebMcpTools } from '@/components/webmcp-tools';
@@ -27,7 +27,6 @@ const ArticlePage = lazy(() => import('@/pages/content-pages').then((module) => 
 const ContactPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.ContactPage })));
 const FAQPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.FAQPage })));
 const LabPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.LabPage })));
-const LocationPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.LocationPage })));
 const ReturnPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.ReturnPage })));
 const SeoGuidePage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.SeoGuidePage })));
 const SeoGuidesIndexPage = lazy(() => import('@/pages/content-pages').then((module) => ({ default: module.SeoGuidesIndexPage })));
@@ -88,7 +87,7 @@ function Router() {
     <Route path="/guides/:slug" component={SeoGuidePage}/>
     <Route path="/about" component={AboutPage}/>
     <Route path="/blog/:slug" component={ArticlePage}/>
-    <Route path="/locations/:slug" component={LocationPage}/>
+    <Route path="/locations/yemen"><Redirect to="/shipping" /></Route>
     <Route path="/solutions/:slug" component={SolutionPage}/>
     <Route path="/lab" component={LabPage}/>
     <Route path="/verify" component={VerifyPage}/>
