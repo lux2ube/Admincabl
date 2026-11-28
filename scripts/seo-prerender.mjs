@@ -152,7 +152,6 @@ const staticPages = {
   "/return-policy": { title: "سياسة الإرجاع والاستبدال | CABL", h1: "سياسة الإرجاع والاستبدال", description: "راجع شروط الإرجاع والاستبدال في CABL قبل تأكيد طلبك." },
   "/faq": { title: "الأسئلة الشائعة عن CABL والمنتجات | CABL", h1: "الأسئلة الشائعة", description: "إجابات عملية عن المنتجات والأسعار والتوافر والشحن والطلبات في CABL اليمن." },
   "/contact": { title: "تواصل مع CABL في اليمن | CABL", h1: "تواصل معنا", description: "تواصل مع CABL للاستفسار عن المنتجات والطلب والشحن داخل اليمن." },
-  "/locations/yemen": { title: "التوصيل داخل اليمن | CABL", h1: "راجع خيارات الشحن حسب محافظتك", description: "راجع خيارات الشحن الحالية قبل تأكيد طلبك إلى المحافظة التي تختارها." },
   "/solutions/slow-car-charging": { title: "حل مشكلة الشحن البطيء في السيارة | CABL", h1: "حل مشكلة الشحن البطيء في السيارة", description: "افهم علاقة الشاحن والكابل والحرارة بسرعة الشحن أثناء التنقل في اليمن." },
   "/lab": { title: "مركز مواصفات المنتجات | CABL", h1: "مركز المواصفات قبل أن تختار", description: "فهرس CABL العملي لبيانات المنتجات المنشورة والحسابات التوضيحية والتوافق قبل الشراء." },
   "/verify": { title: "التحقق من بيانات المنتج | CABL", h1: "تحقق من بيانات المنتج", description: "راجع رقم الموديل والبيانات المنشورة قبل الشراء من CABL." },
@@ -648,20 +647,24 @@ async function main() {
       entity: { type: "shipping", methods: catalog.shippingOptions },
     });
   }
-  const locationPage = routes.get("/locations/yemen");
-  if (locationPage) {
-    routes.set("/locations/yemen", {
-      ...locationPage,
-      title: tawseel.seoTitle?.trim() ? `${tawseel.seoTitle.trim()} | CABL` : locationPage.title,
-      h1: `${tawseel.name} في اليمن`,
-      description: tawseel.metaDescription?.trim() || tawseel.description?.trim() || locationPage.description,
-      entity: { type: "location", method: tawseel },
-    });
-  }
+  const products = catalog.products;
+  const guideCategoryByRoute = {
+    "/guides/chargers-yemen": "chargers",
+    "/guides/charging-cables-yemen": "charging-cables",
+    "/guides/power-banks-yemen": "power-banks",
+    "/guides/hubs-adapters-yemen": "phone-accessories",
+    "/guides/travel-car-charging-yemen": "travel-adapters",
+    "/guides/wireless-earbuds-yemen": "wireless-earbuds",
+    "/guides/wireless-microphones-yemen": "wireless-microphones",
+  };
   const guideRoutes = await mapWithConcurrency(Object.keys(guidePages), async (routePath) => {
     const slug = routePath.split("/").filter(Boolean).at(-1);
     const seo = await getJson(`/store/seo?type=guide&slug=${encodeURIComponent(slug)}`);
     const fallback = guidePages[routePath];
+    const guideProducts = products
+      .filter((product) => product.category?.slug === guideCategoryByRoute[routePath])
+      .sort((left, right) => Number(right.quantity > 0) - Number(left.quantity > 0))
+      .slice(0, 6);
     return [routePath, {
       ...fallback,
       ...(seo || {}),
@@ -670,12 +673,15 @@ async function main() {
       description: seo?.description || fallback.description,
       canonicalPath: mountedPath(routePath),
       entityType: "guide",
-      entity: { type: "guide", content: seo?.jsonLd?.articleBody || "" },
+      entity: {
+        type: "guide",
+        content: seo?.jsonLd?.articleBody || "",
+        products: guideProducts,
+      },
     }];
   });
   for (const [routePath, page] of guideRoutes) routes.set(routePath, page);
 
-  const products = catalog.products;
   const categoryAliases = {
     "/chargers": "chargers",
     "/cables": "charging-cables",

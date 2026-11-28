@@ -143,7 +143,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
              <Link href="/lab" onClick={() => setMobileOpen(false)} className="drawer-menu-link" data-testid="link-mobile-lab"><span className="drawer-menu-icon"><ShieldCheck size={17}/></span><span>مركز المواصفات</span><ChevronLeft size={16}/></Link>
              <Link href="/verify" onClick={() => setMobileOpen(false)} className="drawer-menu-link" data-testid="link-mobile-verify"><span className="drawer-menu-icon"><ShieldCheck size={17}/></span><span>التحقق من الضمان</span><ChevronLeft size={16}/></Link>
              <Link href="/solutions/slow-car-charging" onClick={() => setMobileOpen(false)} className="drawer-menu-link" data-testid="link-mobile-solution"><span className="drawer-menu-icon"><Zap size={17}/></span><span>حلول الشحن اليومية</span><ChevronLeft size={16}/></Link>
-             <Link href="/locations/yemen" onClick={() => setMobileOpen(false)} className="drawer-menu-link" data-testid="link-mobile-location"><span className="drawer-menu-icon"><MapPin size={17}/></span><span>نطاق التوصيل في اليمن</span><ChevronLeft size={16}/></Link>
+             <Link href="/shipping" onClick={() => setMobileOpen(false)} className="drawer-menu-link" data-testid="link-mobile-location"><span className="drawer-menu-icon"><MapPin size={17}/></span><span>نطاق التوصيل في اليمن</span><ChevronLeft size={16}/></Link>
            </section>
          </div>
          <div className="drawer-foot"><MessageCircle size={16}/><span>تحتاج مساعدة؟ <Link href="/contact" onClick={() => setMobileOpen(false)}>تواصل معنا</Link></span></div>

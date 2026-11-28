@@ -121,11 +121,6 @@ const devSeoPages: Record<string, { title: string; h1: string; description: stri
     h1: 'ميكروفونات لاسلكية لصناع المحتوى في اليمن',
     description: 'دليل مقارنة الميكروفونات اللاسلكية المنشورة في CABL.',
   },
-  '/locations/yemen': {
-    title: 'التوصيل داخل اليمن | CABL',
-    h1: 'راجع خيارات الشحن حسب محافظتك',
-    description: 'راجع خيارات الشحن الحالية قبل تأكيد طلبك إلى المحافظة التي تختارها.',
-  },
   '/about': {
     title: 'من نحن | CABL',
     h1: 'من نحن',
