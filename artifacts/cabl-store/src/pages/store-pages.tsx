@@ -2027,10 +2027,6 @@ export function CheckoutPage() {
               <p>رقم الهاتف يكفي لمتابعة الطلب. أضف البريد فقط إذا رغبت.</p>
               <Field label="البريد الإلكتروني" type="email" value={form.email} onChange={update('email')} optional full />
             </details>
-            {error && <div className="notice" role="alert" data-testid="status-checkout-error">
-              <p>{error}</p>
-              {whatsappFallbackUrl && <a className="button button-primary" href={whatsappFallbackUrl} target="_blank" rel="noreferrer" data-testid="link-checkout-whatsapp-fallback"><MessageCircleIcon size={16}/> إرسال التفاصيل عبر واتساب</a>}
-            </div>}
           </div>
           <aside className="summary-panel checkout-summary">
             <div className="summary-kicker"><span>الخطوة الأخيرة</span><ShieldCheck size={16} /></div>
@@ -2042,6 +2038,10 @@ export function CheckoutPage() {
             <div className="summary-row total"><span>الإجمالي</span><b>{formatPrice(subtotal + shippingCost)}</b></div>
           </aside>
           <div className="checkout-final-action">
+            {error && <div className="notice" role="alert" data-testid="status-checkout-error">
+              <p>{error}</p>
+              {whatsappFallbackUrl && <a className="button button-primary" href={whatsappFallbackUrl} target="_blank" rel="noreferrer" data-testid="link-checkout-whatsapp-fallback"><MessageCircleIcon size={16}/> إرسال التفاصيل عبر واتساب</a>}
+            </div>}
             <button className="button button-primary checkout-submit" type="submit" disabled={orderMutation.isPending} data-testid="button-submit-order">{orderMutation.isPending ? 'جارٍ إرسال الطلب...' : 'تأكيد وإرسال الطلب'} <ArrowLeft size={16} /></button>
             <p className="summary-note">بعد حفظ الطلب نفتح واتساب لإرسال تفاصيله، ولا يتم خصم أي مبلغ الآن.</p>
           </div>
