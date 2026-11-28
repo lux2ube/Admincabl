@@ -1937,6 +1937,10 @@ export function CheckoutPage() {
       setError('اختر طريقة الشحن والدفع وتأكد من وجود منتج في السلة.');
       return;
     }
+    if (selectedPayment?.requiresTransactionReference && !form.paymentReference.trim()) {
+      setError('أدخل مرجع التحويل لإتمام الطلب بطريقة الدفع المختارة.');
+      return;
+    }
     const nameParts = form.fullName.trim().split(/\s+/).filter(Boolean);
     const firstName = nameParts[0] || '';
     const lastName = nameParts.slice(1).join(' ') || firstName;
