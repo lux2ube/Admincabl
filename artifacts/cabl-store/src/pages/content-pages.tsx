@@ -651,7 +651,7 @@ export function ReturnPage() {
     <>
       <PageMeta
         title="الإرجاع والاستبدال"
-        description="خذ قرارك بثقة مع سياسة CABL للإرجاع والاستبدال وخدمة ما بعد الشراء."
+        description="تعرف على مدة الإرجاع وشروط حالة المنتج والاستثناءات وتكاليف الشحن والاستبدال واسترداد المبلغ لدى كابل."
       />
       <EditorialHero
         eyebrow="خدمة ما بعد الشراء"
@@ -679,14 +679,16 @@ export function ReturnPage() {
           <p>نريد أن تعرف ماذا تشتري، ولماذا اخترته، وأن تكون راضياً عنه بعد ما يصير جزءاً من يومك.</p>
         </div>
       </EditorialSection>
-      <EditorialSection eyebrow="معلومات غير مكتملة" title="شروط الإرجاع والاستبدال">
+      <EditorialSection eyebrow="الشروط والخطوات" title="سياسة الإرجاع والاستبدال">
         <div className="policy-grid return-policy-details">
-          <div><strong>مدة الإرجاع</strong><p className="return-policy-placeholder">[تحدد لاحقاً]</p></div>
-          <div><strong>حالة المنتج</strong><p className="return-policy-placeholder">[تحدد لاحقاً]</p></div>
-          <div><strong>المنتجات المستثناة</strong><p className="return-policy-placeholder">[تحدد لاحقاً]</p></div>
-          <div><strong>تكلفة الإرجاع</strong><p className="return-policy-placeholder">[تحدد لاحقاً]</p></div>
-          <div><strong>الاستبدال واسترداد المبلغ</strong><p className="return-policy-placeholder">[تحدد لاحقاً]</p></div>
+          <div><strong>مدة الإرجاع</strong><p>يمكنك طلب الإرجاع خلال 7 أيام من تاريخ استلام الطلب.</p></div>
+          <div><strong>حالة المنتج</strong><p>عند الإرجاع بسبب تغيير الرأي، يجب أن يكون المنتج غير مستخدم وبحالته الأصلية، مع التغليف والملحقات والفاتورة.</p></div>
+          <div><strong>المنتجات المستثناة</strong><p>لا يشمل الإرجاع التلف الناتج عن سوء الاستخدام، أو المنتجات الشخصية المفتوحة التي يتعذر إعادة بيعها لأسباب صحية. لا يسري ذلك على المنتج المعيب أو الطلب الخاطئ.</p></div>
+          <div><strong>تكلفة الإرجاع</strong><p>يتحمل CABL تكلفة شحن الإرجاع عند وجود عيب مصنعي أو خطأ في الطلب. ويتحمل العميل تكلفة الشحن عند تغيير الرأي.</p></div>
+          <div><strong>الاستبدال واسترداد المبلغ</strong><p>بعد فحص المنتج والتحقق من استيفاء الشروط، يكون الاستبدال بمنتج مماثل عند توفره أو استرداد المبلغ خلال 7 أيام عمل من قبول الإرجاع، بوسيلة الدفع نفسها أو وسيلة يتفق عليها الطرفان.</p></div>
         </div>
+        <p className="content-disclaimer">للبدء بطلب الإرجاع أو الاستبدال، تواصل مع فريق كابل مع رقم الطلب وإثبات الشراء. لا تمس هذه السياسة أي حقوق للعميل يقررها النظام المعمول به.</p>
+        <div className="inline-actions"><Link href="/contact" className="button button-secondary">تواصل مع كابل <ArrowLeft size={16} /></Link><Link href="/orders" className="button button-quiet">تتبع الطلب <ArrowLeft size={16} /></Link></div>
       </EditorialSection>
       <EditorialSection title="CABL — كابل">
         <div className="editorial-copy about-story">

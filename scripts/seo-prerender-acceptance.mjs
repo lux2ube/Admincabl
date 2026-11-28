@@ -8,7 +8,7 @@ const expectedBasePath = (process.env.BASE_PATH || "/cabl-store/").replace(/\/+$
 const expectedOrigin = new URL(process.env.PUBLIC_SITE_ORIGIN || "https://cabl.vercel.app").origin;
 const expectedRoutePath = (route) => route === "/" ? (expectedBasePath || "/") : `${expectedBasePath}${route}`;
 const expectedAbsoluteUrl = (route) => new URL(expectedRoutePath(route), `${expectedOrigin}/`).href;
-const routes = ["/", "/category/chargers", "/category/charging-cables", "/category/wireless-microphones", "/brand/anker", "/brand/ugreen", "/brand/baseus", "/anker/chargers", "/ugreen/cables", "/baseus/chargers", "/soundcore/wireless-earbuds/soundcore-r50i-cabl-sco-r50i", "/guides/chargers-yemen", "/shipping"];
+const routes = ["/", "/category/chargers", "/category/charging-cables", "/category/wireless-microphones", "/brand/anker", "/brand/ugreen", "/brand/baseus", "/anker/chargers", "/ugreen/cables", "/baseus/chargers", "/soundcore/wireless-earbuds/soundcore-r50i-cabl-sco-r50i", "/guides/chargers-yemen", "/shipping", "/return-policy"];
 
 for (const route of routes) {
   const file = route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route.slice(1), "index.html");
@@ -84,6 +84,12 @@ for (const route of routes) {
     assert.match(html, /class="seo-product-list"/, "the charger guide should link to real catalog products");
     const linkedProducts = [...html.matchAll(/<li><a href="https:\/\/cabl\.vercel\.app\/[^"]+"><strong>/g)];
     assert.ok(linkedProducts.length >= 3, "the charger guide should provide contextual internal links to products");
+  }
+  if (route === "/return-policy") {
+    assert.ok(html.includes("خلال 7 أيام من تاريخ استلام الطلب"), "return policy should state the approved 7-day request window");
+    assert.ok(html.includes("7 أيام عمل من قبول الإرجاع"), "return policy should state the approved refund processing time");
+    assert.ok(html.includes("المنتج المعيب أو الطلب الخاطئ"), "return exceptions should preserve defective and wrong-order claims");
+    assert.doesNotMatch(html, /\[تحدد لاحقاً\]|معلومات غير مكتملة/, "return policy must not retain draft placeholders");
   }
 }
 
