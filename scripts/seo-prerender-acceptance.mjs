@@ -162,8 +162,11 @@ for (const candidate of selectedProducts) {
   const product = candidate.product;
   const offer = product.offers;
   const productName = String(product.name);
+  const pageTitle = candidate.html.match(/<title>([\s\S]*?)<\/title>/)?.[1];
   assert.equal(canonical, expectedProductCanonical, `${route} should have its own absolute canonical`);
-  assert.match(candidate.html, new RegExp(`<title>[^<]*${productName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), `${route} title should contain the product name`);
+  assert.ok(pageTitle, `${route} should have a product title`);
+  assert.match(pageTitle, /في اليمن/u, `${route} product title should target Yemen`);
+  assert.match(pageTitle, /كابل ستور$/u, `${route} product title should use the Arabic store name`);
   assert.match(candidate.html, new RegExp(`<h1>${productName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/h1>`), `${route} H1 should be the database product name`);
   assert.match(candidate.html, new RegExp(`<strong>SKU:<\/strong>[^<]*<span dir="ltr">${String(product.sku).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}<\/span>`), `${route} should expose its SKU`);
   assert.match(candidate.html, /<img[^>]+alt="[^"]+"/, `${route} should expose an image alt`);
