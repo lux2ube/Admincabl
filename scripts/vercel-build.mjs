@@ -11,6 +11,32 @@ const publicDir = path.join(storeDir, "dist", "public");
 const adminPublicDir = path.join(adminDir, "dist", "public");
 const prerenderPort = "8787";
 
+function getDatabaseUrl() {
+  const databaseUrl = process.env.SUPABASE_DATABASE_URL?.trim();
+  const fallbackUrl = process.env.SUPABASE_URL?.trim();
+  const value = databaseUrl || fallbackUrl;
+  const variableName = databaseUrl ? "SUPABASE_DATABASE_URL" : "SUPABASE_URL";
+
+  if (!value) {
+    throw new Error("Vercel build requires a PostgreSQL URI in SUPABASE_DATABASE_URL or SUPABASE_URL.");
+  }
+
+  let protocol;
+  try {
+    protocol = new URL(value).protocol;
+  } catch {
+    throw new Error(`${variableName} must be a valid PostgreSQL connection URI.`);
+  }
+
+  if (protocol !== "postgres:" && protocol !== "postgresql:") {
+    throw new Error(
+      `${variableName} must contain a PostgreSQL URI (postgresql://...), not the Supabase project URL.`,
+    );
+  }
+
+  return value;
+}
+
 function run(command, args, env = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
@@ -71,9 +97,7 @@ let prerenderApi;
 try {
   await run("pnpm", ["--filter", "@workspace/api-server", "run", "build"]);
 
-  if (!process.env.SUPABASE_DATABASE_URL) {
-    throw new Error("Vercel build requires SUPABASE_DATABASE_URL for catalog SEO prerendering.");
-  }
+  getDatabaseUrl();
   prerenderApi = spawn("node", ["--enable-source-maps", path.join(apiDir, "dist", "index.mjs")], {
     cwd: root,
     env: { ...process.env, NODE_ENV: "production", PORT: prerenderPort },
