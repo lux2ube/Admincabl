@@ -920,7 +920,10 @@ export function buildBrandSeo(input: BrandSeoInput): SeoResponse {
   const brandArabic = arabicBrandName(input.name, input.slug);
   const isBaseus = input.slug.toLowerCase() === "baseus";
   const description = isBaseus
-    ? "متجر كابل ستور هو الوكيل المعتمد لبيسوس في اليمن. استكشف المنتجات المنشورة، وراجع الموديل والمواصفات والسعر والتوافر قبل الطلب."
+    ? input.metaDescription?.trim()
+      || input.seoDescription?.trim()
+      || input.description?.trim()
+      || "كابل ستور هو الوكيل المعتمد لبيسوس في اليمن. تصفح المنتجات المنشورة وراجع الموديل والمواصفات والسعر والتوافر قبل الطلب."
     : input.metaDescription
       || input.seoDescription
       || input.description

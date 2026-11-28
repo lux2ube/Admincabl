@@ -22,6 +22,7 @@ for (const route of routes) {
     assert.equal(title, "وكيل بيسوس المعتمد في اليمن | كابل ستور", "the Baseus brand page should target its verified Yemen agent query");
     assert.match(html, /content="index, follow"/, "the Baseus brand page should be indexable");
     assert.ok(html.includes("كابل ستور هو الوكيل المعتمد لبيسوس في اليمن"), "the Baseus page should state the verified agent relationship");
+    assert.doesNotMatch(html, /\bdemo\b|ديمو|تجريبي/iu, "the Baseus page must not expose demo data labels");
   }
   if (route === "/brand/ugreen") {
     assert.equal(title, "منتجات يوجرين في اليمن | كابل ستور", "the UGREEN brand title should include its Arabic brand name and Yemen");
