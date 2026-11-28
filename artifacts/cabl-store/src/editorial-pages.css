@@ -169,6 +169,16 @@
   .seo-baseus-profile{padding:15px}.seo-baseus-profile dl>div{grid-template-columns:1fr;gap:3px}
 }
 
+@media (max-width:767px){
+  .category-landing-hero{padding-bottom:20px}
+  .category-landing-hero .breadcrumbs{margin-bottom:12px}
+  .category-landing-copy h1{font-size:34px;margin:9px 0}
+  .category-landing-copy p{font-size:12px;line-height:1.65}
+  .category-hero-rail{margin-top:14px}
+  .category-hero-rail>div{min-height:72px;padding:8px}
+  .category-hero-rail strong{font-size:23px}
+}
+
 /* Brand storefront states */
 .brand-storefront-facts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}
 .brand-storefront-facts span{display:inline-flex;align-items:center;gap:6px;background:#ffffffb8;border:1px solid #d9e6f1;border-radius:999px;padding:7px 11px;color:#61738c;font-size:11px}
