@@ -12,13 +12,30 @@
 @font-face{font-family:'ReadexProLocal';src:url('/fonts/readex-pro-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
 @font-face{font-family:'ReadexProLocal';src:url('/fonts/readex-pro-600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
 @font-face{font-family:'ReadexProLocal';src:url('/fonts/readex-pro-700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyah/sans/thmanyahsans-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyah/sans/thmanyahsans-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyah/sans/thmanyahsans-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyah/sans/thmanyahsans-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('/fonts/thmanyah/sans/thmanyahsans-Black.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Text';src:url('/fonts/thmanyah/serif-text/thmanyahseriftext-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Text';src:url('/fonts/thmanyah/serif-text/thmanyahseriftext-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Text';src:url('/fonts/thmanyah/serif-text/thmanyahseriftext-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Text';src:url('/fonts/thmanyah/serif-text/thmanyahseriftext-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Text';src:url('/fonts/thmanyah/serif-text/thmanyahseriftext-Black.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Display';src:url('/fonts/thmanyah/serif-display/thmanyahserifdisplay-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Display';src:url('/fonts/thmanyah/serif-display/thmanyahserifdisplay-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Display';src:url('/fonts/thmanyah/serif-display/thmanyahserifdisplay-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Display';src:url('/fonts/thmanyah/serif-display/thmanyahserifdisplay-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Thmanyah Serif Display';src:url('/fonts/thmanyah/serif-display/thmanyahserifdisplay-Black.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
 @theme inline{--font-sans:var(--app-font-sans);--font-mono:var(--app-font-mono);--color-background:hsl(var(--background));--color-foreground:hsl(var(--foreground));--color-primary:hsl(var(--primary));--color-primary-foreground:hsl(var(--primary-foreground));--color-border:hsl(var(--border));--color-muted:hsl(var(--muted));--color-muted-foreground:hsl(var(--muted-foreground))}
-:root{--background:216 33% 97%;--foreground:221 42% 13%;--primary:224 77% 51%;--primary-foreground:0 0% 100%;--accent:190 94% 45%;--accent-foreground:221 42% 13%;--secondary:210 37% 93%;--secondary-foreground:221 42% 13%;--muted:216 24% 92%;--muted-foreground:215 18% 45%;--border:214 27% 86%;--input:214 27% 86%;--ring:190 94% 45%;--card:0 0% 100%;--card-foreground:221 42% 13%;--radius:.9rem;--app-font-sans:'IBMPlexSansArabicLocal',IBM Plex Sans Arabic,CairoLocal,Cairo,Tahoma,system-ui,sans-serif;--app-font-display:'ReadexProLocal',Readex Pro,IBMPlexSansArabicLocal,sans-serif;--app-font-mono:'Space Mono',monospace}
+:root{--background:216 33% 97%;--foreground:221 42% 13%;--primary:224 77% 51%;--primary-foreground:0 0% 100%;--accent:190 94% 45%;--accent-foreground:221 42% 13%;--secondary:210 37% 93%;--secondary-foreground:221 42% 13%;--muted:216 24% 92%;--muted-foreground:215 18% 45%;--border:214 27% 86%;--input:214 27% 86%;--ring:190 94% 45%;--card:0 0% 100%;--card-foreground:221 42% 13%;--radius:.9rem;--app-font-sans:'Thmanyah Sans','IBMPlexSansArabicLocal',IBM Plex Sans Arabic,CairoLocal,Cairo,Tahoma,system-ui,sans-serif;--app-font-display:'Thmanyah Serif Display','ReadexProLocal',Readex Pro,serif;--app-font-text:'Thmanyah Serif Text','IBMPlexSansArabicLocal',IBM Plex Sans Arabic,serif;--app-font-mono:'Space Mono',monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:hsl(var(--background));color:hsl(var(--foreground));font-family:var(--app-font-sans);line-height:1.6;-webkit-font-smoothing:antialiased}
 .detail-copy{direction:rtl;unicode-bidi:plaintext;text-align:right}.detail-copy bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-h1,h2,h3,h4,h5,h6,.brand-cabl,.eyebrow,.nav-link,.button,.reference-hero-cta,.hero-illustration-brands span{font-family:var(--app-font-display)}
+h1,h2,h3,h4,h5,h6{font-family:var(--app-font-display)}
+.brand-cabl,.eyebrow,.nav-link,.button,.reference-hero-cta,.hero-illustration-brands span{font-family:var(--app-font-sans)}
+.editorial-copy,.about-story,.detail-copy,.faq-item p,.policy-list p{font-family:var(--app-font-text)}
 button,input,select,textarea{font:inherit}
 button,a{touch-action:manipulation}
 a{color:inherit;text-decoration:none}
