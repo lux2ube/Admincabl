@@ -1008,6 +1008,7 @@ function CategoryShoppingSection({
   retry,
   title,
   empty,
+  categoryPage = false,
 }: {
   products: StoreProduct[];
   isLoading: boolean;
@@ -1015,6 +1016,7 @@ function CategoryShoppingSection({
   retry: () => void;
   title: string;
   empty: string;
+  categoryPage?: boolean;
 }) {
   const { formatPrice } = useStore();
   const [sort, setSort] = useState('featured');
@@ -1049,11 +1051,10 @@ function CategoryShoppingSection({
   };
 
   return (
-    <section className="category-shopping-section">
+    <section className={`category-shopping-section${categoryPage ? ' category-page-shopping' : ''}`}>
       <div className="container">
         <div className="category-shopping-heading">
           <div>
-            <span className="eyebrow">من الكتالوج الحالي</span>
             <h2>{title}</h2>
             <p>قارن المنتجات المنشورة حسب السعر والتوافر والبيانات الظاهرة قبل فتح صفحة المنتج.</p>
           </div>
@@ -1116,7 +1117,7 @@ function CategoryBrandShortcuts({ brands, categorySlug }: { brands: Array<[strin
     <section className="category-brand-shortcuts">
       <div className="container">
         <div className="category-brand-shortcuts-heading">
-          <div><span className="eyebrow">من العلامات المتاحة</span><h2>اختر علامة للمقارنة</h2></div>
+          <div><h2>اختر علامة للمقارنة</h2></div>
           <span>روابط من المنتجات المنشورة في هذا القسم</span>
         </div>
         <div className="category-brand-shortcuts-list">
@@ -1403,12 +1404,11 @@ function CategoryLandingPage({ slug }: { slug: string }) {
   return (
     <>
       <SEO type="category" slug={slug} />
-      <div className="category-landing-hero">
+      <div className="category-landing-hero category-page-hero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'الأقسام', href: '/search' }, { label: name }]} />
           <div className="category-landing-hero-grid">
             <div className="category-landing-copy">
-              <span className="eyebrow">{copy.eyebrow}</span>
               <h1>{name}</h1>
               <p>{description}</p>
             </div>
@@ -1419,7 +1419,6 @@ function CategoryLandingPage({ slug }: { slug: string }) {
           </div>
         </div>
       </div>
-      <CategoryBrandShortcuts brands={brands} categorySlug={slug} />
       <CategoryShoppingSection
         products={categoryProducts}
         isLoading={isLoading}
@@ -1427,7 +1426,9 @@ function CategoryLandingPage({ slug }: { slug: string }) {
         retry={() => window.location.reload()}
         title={`${name} المتاحة الآن`}
         empty={`لا توجد منتجات منشورة في قسم ${name} حالياً.`}
+        categoryPage
       />
+      <CategoryBrandShortcuts brands={brands} categorySlug={slug} />
       {slug === 'wireless-microphones' && (
         <section className="guided-discovery guided-audio-discovery category-audio-discovery" aria-labelledby="category-creator-audio-title">
           <div className="container guided-discovery-inner">
