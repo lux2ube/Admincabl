@@ -29,6 +29,7 @@
 - [Static SEO endpoints](static-seo-endpoints.md) — static SEO files need both build output and registered root routes so crawlers do not fall through to backend handling.
 - [Browser smoke runtime](browser-smoke-runtime.md) — Playwright browser checks use the workspace Chromium binary when bundled browser downloads are unavailable.
 - [Vercel API middleware typing](vercel-api-middleware-typing.md) — type Pino/Express middleware explicitly because Vercel can reject inferred callback types that pass locally.
+- [Vercel function module format](vercel-function-module-format.md) — keep Vercel `.js` route wrappers CommonJS and dynamically import the ESM API bundle.
 - [Single Vercel deployment](single-vercel-deployment.md) — publish storefront, admin, and Express API from the repository root with one domain.
 - [Product description generation](product-description-generation.md) — generate full Arabic copy from verified catalog/specification data and keep meta descriptions concise.
 - [CABL category attributes](cabl-category-attributes.md) — reuse attribute definitions across categories while keeping assignment rules separate from product values.
