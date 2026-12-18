@@ -1,6 +1,6 @@
 let appPromise;
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   try {
     appPromise ??= import("../artifacts/api-server/dist/vercel.mjs")
       .then((module) => module.default);
